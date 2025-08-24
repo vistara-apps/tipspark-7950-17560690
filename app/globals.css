@@ -1,0 +1,74 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 210 95% 55%;
+    --accent: 33 95% 55%;
+    --bg: 210 36% 16%;
+    --surface: 210 36% 20%;
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 80%;
+  }
+  
+  body {
+    @apply bg-bg text-text-primary font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-4 py-3 rounded-md transition-all duration-base font-semibold shadow-md hover:shadow-lg;
+  }
+  
+  .btn-accent {
+    @apply bg-accent hover:bg-accent/90 text-white px-4 py-3 rounded-md transition-all duration-base font-semibold shadow-glow hover:shadow-glow;
+  }
+  
+  .card {
+    @apply bg-surface border border-white/10 rounded-lg p-6 shadow-card-elevated;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-white/20 rounded-md px-3 py-2 text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none transition-colors duration-base;
+  }
+  
+  .tip-amount-btn {
+    @apply bg-surface hover:bg-accent/20 border border-white/20 hover:border-accent/50 text-text-primary px-4 py-3 rounded-md transition-all duration-base font-medium;
+  }
+  
+  .tip-amount-btn.selected {
+    @apply bg-accent/20 border-accent text-accent;
+  }
+  
+  .progress-bar {
+    @apply bg-surface rounded-full overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply bg-gradient-to-r from-primary to-accent h-full transition-all duration-slow rounded-full;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 16px hsla(33, 95%, 55%, 0.3); }
+  50% { box-shadow: 0 0 24px hsla(33, 95%, 55%, 0.6); }
+}
+
+@keyframes tipSuccess {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}

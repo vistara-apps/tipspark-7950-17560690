@@ -1,0 +1,15 @@
+
+:root {
+  --app-background: hsl(210, 36%, 16%);
+  --app-surface: hsl(210, 36%, 20%);
+  --app-foreground: hsl(0, 0%, 95%);
+  --app-primary: hsl(210, 95%, 55%);
+  --app-accent: hsl(33, 95%, 55%);
+  --app-muted: hsl(0, 0%, 80%);
+  --app-border: hsla(0, 0%, 100%, 0.1);
+}
+
+.tipspark-theme {
+  background: var(--app-background);
+  color: var(--app-foreground);
+}
